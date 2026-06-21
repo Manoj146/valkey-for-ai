@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  # Valkey with vector search module
+  valkey:
+    image: valkey/valkey:latest
+    container_name: valkeymind-valkey
+    ports:
+      - "6379:6379"
+    command: >
+      valkey-server
+      --loadmodule /usr/lib/valkey/modules/valkey-search.so
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # FastAPI backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: valkeymind-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - VALKEY_HOST=valkey
+      - VALKEY_PORT=6379
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - BREETH_API_KEY=${BREETH_API_KEY}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-openai/gpt-4o-mini}
+      - CACHE_TTL=${CACHE_TTL:-3600}
+      - SIM_THRESHOLD=${SIM_THRESHOLD:-0.92}
+    depends_on:
+      valkey:
+        condition: service_healthy
+    restart: unless-stopped

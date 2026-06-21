@@ -1,0 +1,4 @@
+/* App-level overrides – all design tokens live in index.css */
+textarea::placeholder { color: #374151; }
+input::placeholder { color: #374151; }
+button { font-family: var(--font); }
