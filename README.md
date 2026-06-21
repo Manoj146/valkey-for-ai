@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ⚡ ValkeyMind — AI Chat with Semantic Memory
 
 > Hackathon project built for the **Valkey for AI** challenge.
@@ -156,3 +157,7 @@ valkeymind/
         ├── App.js           # Main React component
         └── App.css
 ```
+=======
+# valkey-for-ai
+Valkey for ai
+>>>>>>> ec3aada13deffc96364ba80d5158aa844b468f29
